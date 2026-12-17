@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Fieldnote — Your money, in perspective</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Fieldnote home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>fieldnote<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="workspace-label">YOUR SPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span>Transactions</a>
+        <a class="nav-link" href="#budgets"><span class="nav-icon">◷</span>Budgets</a>
+        <a class="nav-link" href="#goals"><span class="nav-icon">◎</span>Savings goals</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark">✳</span>
+          <p>A little progress<br>is still progress.</p>
+          <span class="tip-caption">YOUR WEEKLY REMINDER</span>
+        </div>
+        <button class="profile-button" type="button" aria-label="Profile for Runav Phate">
+          <span class="avatar">RP</span>
+          <span class="profile-copy"><strong>Runav Phate</strong><small>Personal account</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Your space <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label">MONDAY, OCTOBER 21</span>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications">♧<i></i></button>
+          <span class="avatar top-avatar" aria-hidden="true">RP</span>
+        </div>
+      </header>
+
+      <div class="page-view" id="overview">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MONDAY CHECK-IN <span>✳</span></p>
+          <h1>Your money,<br class="mobile-break"> in perspective.</h1>
+          <p class="heading-subtitle">A clear view of where you are and where you’re headed.</p>
+        </div>
+        <button class="primary-button" id="add-transaction" type="button"><span>＋</span> Add transaction</button>
+      </section>
+
+      <section class="overview-grid" aria-label="Financial overview">
+        <article class="card balance-card">
+          <div class="card-topline">
+            <span class="card-label">TOTAL BALANCE</span>
+            <button class="dots-button" type="button" aria-label="Balance options">···</button>
+          </div>
+          <div class="balance-value" id="total-balance">$12,486<span>.32</span></div>
+          <div class="balance-note"><span class="positive-pill">↗ 8.2%</span><span>vs. last month</span></div>
+          <div class="account-breakdown">
+            <div><span class="account-dot checking"></span><span>Checking</span><strong>$8,240.12</strong></div>
+            <div><span class="account-dot savings"></span><span>Savings</span><strong>$4,246.20</strong></div>
+          </div>
+          <div class="balance-decoration" aria-hidden="true">✳</div>
+        </article>
+
+        <article class="card cashflow-card">
+          <div class="card-heading">
+            <div><span class="card-label">CASH FLOW</span><h2>In & out</h2></div>
+            <label class="select-wrap">
+              <span class="sr-only">Chart time period</span>
+              <select id="period-select" aria-label="Chart time period">
+                <option value="week">This week</option>
+                <option value="month" selected>This month</option>
+                <option value="year">This year</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-spending"></i>Spending</span></div>
+          <div class="chart-wrap">
+            <div class="y-labels" aria-hidden="true"><span>$4k</span><span>$3k</span><span>$2k</span><span>$1k</span><span>$0</span></div>
+            <svg class="cashflow-chart" viewBox="0 0 520 170" role="img" aria-label="Income and spending chart for October">
+              <defs>
+                <linearGradient id="income-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#b6ce9d" stop-opacity=".42"></stop>
+                  <stop offset="100%" stop-color="#b6ce9d" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path class="grid-line" d="M0 10H520 M0 46H520 M0 82H520 M0 118H520 M0 154H520"></path>
+              <path class="income-area" d="M0 91 C24 89 32 48 67 54 S111 98 144 77 S193 33 220 45 S258 83 293 59 S337 20 366 36 S410 81 441 55 S484 29 520 13 L520 154 L0 154Z"></path>
+              <path class="income-line" d="M0 91 C24 89 32 48 67 54 S111 98 144 77 S193 33 220 45 S258 83 293 59 S337 20 366 36 S410 81 441 55 S484 29 520 13"></path>
+              <path class="spending-line" d="M0 129 C29 118 42 129 69 112 S111 130 145 116 S185 125 219 106 S257 120 293 103 S330 117 366 99 S407 118 441 94 S483 109 520 87"></path>
+              <circle class="chart-point" cx="366" cy="36" r="4"></circle>
+              <line class="hover-line" x1="366" y1="8" x2="366" y2="154"></line>
+            </svg>
+          </div>
+          <div class="x-labels" id="chart-labels"><span>OCT 1</span><span>OCT 7</span><span>OCT 14</span><span>OCT 21</span><span>OCT 28</span></div>
+        </article>
+
+        <article class="card spending-card" id="overview-budget-preview">
+          <div class="card-heading">
+            <div><span class="card-label">SPENDING</span><h2>Good to know</h2></div>
+            <a class="text-link" href="#transactions">Details <span>↗</span></a>
+          </div>
+          <div class="spending-total">$2,184<span>.60</span><small> spent this month</small></div>
+          <div class="spending-meter" aria-label="62 percent of monthly budget used"><span></span></div>
+          <div class="budget-remaining"><span><i></i>Monthly budget</span><strong>$1,315 left</strong></div>
+          <div class="budget-footnote">You’re right on track for the month.</div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="card transactions-card" id="overview-activity">
+          <div class="section-heading">
+            <div><span class="card-label">THE LATEST</span><h2>Recent activity</h2></div>
+            <div class="transaction-controls">
+              <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search transactions</span><input id="transaction-search" type="search" placeholder="Find something..." autocomplete="off"></label>
+              <button class="filter-button" id="filter-button" type="button" aria-pressed="false">☷ <span>Filter</span></button>
+            </div>
+          </div>
+          <div class="transaction-list" id="transaction-list">
+            <div class="transaction-date">TODAY <span>OCT 21</span></div>
+            <div class="transaction-row" data-search="morning ritual coffee food drink">
+              <span class="merchant-icon coffee-icon">☕</span><div class="transaction-info"><strong>Morning Ritual</strong><span>Food & drink · 9:41 AM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$6.50</strong>
+            </div>
+            <div class="transaction-row" data-search="northstar studio salary income work">
+              <span class="merchant-icon salary-icon">↙</span><div class="transaction-info"><strong>Northstar Studio</strong><span>Paycheck · 8:02 AM</span></div><div class="transaction-account">Checking</div><strong class="transaction-amount income">+$2,450.00</strong>
+            </div>
+            <div class="transaction-date">YESTERDAY <span>OCT 20</span></div>
+            <div class="transaction-row" data-search="market basket groceries food">
+              <span class="merchant-icon grocery-icon">✳</span><div class="transaction-info"><strong>Market Basket</strong><span>Groceries · 4:18 PM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$48.23</strong>
+            </div>
+            <div class="transaction-row" data-search="city cycle transport commute">
+              <span class="merchant-icon cycle-icon">↗</span><div class="transaction-info"><strong>City Cycle</strong><span>Transport · 11:06 AM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$12.00</strong>
+            </div>
+            <div class="transaction-date">SATURDAY <span>OCT 19</span></div>
+            <div class="transaction-row" data-search="little fern home plants">
+              <span class="merchant-icon fern-icon">❋</span><div class="transaction-info"><strong>Little Fern</strong><span>Home · 2:32 PM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$32.80</strong>
+            </div>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>No transactions match that search. Try another name.</p>
+          <a class="all-transactions" href="#transactions">See all transactions <span>→</span></a>
+        </article>
+
+        <aside class="right-column">
+          <article class="card goal-card" id="overview-goal-preview">
+            <div class="section-heading">
+              <div><span class="card-label">SOMETHING TO LOOK FORWARD TO</span><h2>Weekend in Kyoto</h2></div>
+              <span class="goal-icon">✳</span>
+            </div>
+            <p class="goal-description">Little by little, you’re getting there.</p>
+            <div class="goal-progress-copy"><strong>$1,240</strong><span>of $2,000</span><b>62%</b></div>
+            <div class="goal-progress"><span></span></div>
+            <div class="goal-footer"><span>About 3 months to go</span><a href="#goals" aria-label="View savings goal">↗</a></div>
+          </article>
+
+          <article class="note-card">
+            <span class="note-stamp">A NOTE FOR YOU</span>
+            <p>“Do what you can,<br>with what you have,<br>where you are.”</p>
+            <span class="note-author">— THEODORE ROOSEVELT</span>
+            <span class="note-flower" aria-hidden="true">✳</span>
+          </article>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>Made for real life, not spreadsheets.</span><span>FIELDNOTE FINANCIAL <b>·</b> YOUR SPACE, YOUR PACE</span></footer>
+      </div>
+
+      <section class="page-view" id="transactions" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR MONEY, IN MOTION <span>✳</span></p>
+            <h1>Every little detail.</h1>
+            <p class="heading-subtitle">A closer look at what’s coming in and going out.</p>
+          </div>
+          <button class="primary-button" type="button" data-open-transaction><span>＋</span> Add transaction</button>
+        </div>
+        <article class="card transactions-card all-transactions-card">
+          <div class="section-heading">
+            <div><span class="card-label">YOUR ACTIVITY</span><h2>All transactions</h2></div>
+            <div class="transaction-controls">
+              <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search all transactions</span><input id="all-transaction-search" type="search" placeholder="Find something..." autocomplete="off"></label>
+              <button class="filter-button" id="all-filter-button" type="button" aria-pressed="false">☷ <span>Filter</span></button>
+            </div>
+          </div>
+          <div class="transaction-list" id="all-transaction-list">
+            <div class="transaction-date">TODAY <span>OCT 21</span></div>
+            <div class="transaction-row" data-search="morning ritual coffee food drink"><span class="merchant-icon coffee-icon">☕</span><div class="transaction-info"><strong>Morning Ritual</strong><span>Food & drink · 9:41 AM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$6.50</strong></div>
+            <div class="transaction-row" data-search="northstar studio salary income work"><span class="merchant-icon salary-icon">↙</span><div class="transaction-info"><strong>Northstar Studio</strong><span>Paycheck · 8:02 AM</span></div><div class="transaction-account">Checking</div><strong class="transaction-amount income">+$2,450.00</strong></div>
+            <div class="transaction-date">YESTERDAY <span>OCT 20</span></div>
+            <div class="transaction-row" data-search="market basket groceries food"><span class="merchant-icon grocery-icon">✳</span><div class="transaction-info"><strong>Market Basket</strong><span>Groceries · 4:18 PM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$48.23</strong></div>
+            <div class="transaction-row" data-search="city cycle transport commute"><span class="merchant-icon cycle-icon">↗</span><div class="transaction-info"><strong>City Cycle</strong><span>Transport · 11:06 AM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$12.00</strong></div>
+            <div class="transaction-date">SATURDAY <span>OCT 19</span></div>
+            <div class="transaction-row" data-search="little fern home plants"><span class="merchant-icon fern-icon">❋</span><div class="transaction-info"><strong>Little Fern</strong><span>Home · 2:32 PM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$32.80</strong></div>
+            <div class="transaction-row" data-search="corner bookshop bookstore books reading shopping"><span class="merchant-icon fern-icon">▤</span><div class="transaction-info"><strong>Corner Bookshop</strong><span>Shopping · 10:15 AM</span></div><div class="transaction-account">Everyday</div><strong class="transaction-amount expense">−$18.40</strong></div>
+            <div class="transaction-date">FRIDAY <span>OCT 18</span></div>
+            <div class="transaction-row" data-search="internet monthly bill utilities home"><span class="merchant-icon cycle-icon">⌁</span><div class="transaction-info"><strong>Brightline Internet</strong><span>Bills · 8:00 AM</span></div><div class="transaction-account">Checking</div><strong class="transaction-amount expense">−$59.00</strong></div>
+            <div class="transaction-row" data-search="weekly transfer savings goal"><span class="merchant-icon salary-icon">↗</span><div class="transaction-info"><strong>Weekly transfer</strong><span>Savings · 7:30 AM</span></div><div class="transaction-account">Savings</div><strong class="transaction-amount expense">−$75.00</strong></div>
+          </div>
+          <p class="empty-state" id="all-empty-state" hidden>No transactions match that search. Try another name.</p>
+        </article>
+        <footer class="page-footer"><span>Made for real life, not spreadsheets.</span><span>FIELDNOTE FINANCIAL <b>·</b> YOUR SPACE, YOUR PACE</span></footer>
+      </section>
+
+      <section class="page-view" id="budgets" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">A PLAN THAT CAN BREATHE <span>✳</span></p>
+            <h1>Room for what matters.</h1>
+            <p class="heading-subtitle">Your October budget, with a little room to live.</p>
+          </div>
+          <button class="outline-button" type="button" id="budget-period">October 2026 <span>⌄</span></button>
+        </div>
+        <section class="budget-summary-grid" aria-label="Budget summary">
+          <article class="card budget-summary-card"><span class="card-label">MONTHLY PLAN</span><strong>$3,500</strong><span>Planned for October</span></article>
+          <article class="card budget-summary-card"><span class="card-label">SPENT SO FAR</span><strong>$2,184.60</strong><span>Across all categories</span></article>
+          <article class="card budget-summary-card budget-summary-highlight"><span class="card-label">STILL YOURS</span><strong>$1,315.40</strong><span>Plenty of month left</span></article>
+        </section>
+        <article class="card budget-detail-card">
+          <div class="section-heading">
+            <div><span class="card-label">THE BREAKDOWN</span><h2>Spending by category</h2></div>
+            <span class="budget-month-label">OCTOBER 2026</span>
+          </div>
+          <div class="budget-category-list">
+            <div class="budget-category"><span class="category-icon grocery-icon">✳</span><div class="category-main"><strong>Food & groceries</strong><span>$486.20 of $700</span><div class="category-meter"><span style="width:69%"></span></div></div><b>69%</b></div>
+            <div class="budget-category"><span class="category-icon cycle-icon">↗</span><div class="category-main"><strong>Getting around</strong><span>$214.00 of $400</span><div class="category-meter"><span class="transport-meter" style="width:54%"></span></div></div><b>54%</b></div>
+            <div class="budget-category"><span class="category-icon fern-icon">❋</span><div class="category-main"><strong>Home & bills</strong><span>$824.40 of $1,200</span><div class="category-meter"><span class="home-meter" style="width:69%"></span></div></div><b>69%</b></div>
+            <div class="budget-category"><span class="category-icon salary-icon">◇</span><div class="category-main"><strong>Little joys</strong><span>$280.00 of $500</span><div class="category-meter"><span class="joy-meter" style="width:56%"></span></div></div><b>56%</b></div>
+            <div class="budget-category"><span class="category-icon coffee-icon">✿</span><div class="category-main"><strong>Subscriptions</strong><span>$380.00 of $700</span><div class="category-meter"><span class="subscription-meter" style="width:54%"></span></div></div><b>54%</b></div>
+          </div>
+          <p class="budget-note"><span>✳</span> Looking good. You’re keeping a little breathing room in every category.</p>
+        </article>
+        <footer class="page-footer"><span>Made for real life, not spreadsheets.</span><span>FIELDNOTE FINANCIAL <b>·</b> YOUR SPACE, YOUR PACE</span></footer>
+      </section>
+
+      <section class="page-view" id="goals" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SLOW AND STEADY COUNTS <span>✳</span></p>
+            <h1>Things you’re growing toward.</h1>
+            <p class="heading-subtitle">Every small step adds up to somewhere wonderful.</p>
+          </div>
+          <button class="primary-button" type="button" id="add-goal"><span>＋</span> New savings goal</button>
+        </div>
+        <div class="goals-summary card">
+          <span class="goals-summary-flower" aria-hidden="true">✳</span>
+          <div><span class="card-label">SAVED TOWARD YOUR GOALS</span><strong>$2,115 <small>of $5,300</small></strong><span class="goals-summary-caption">You’re building good things, one deposit at a time.</span></div>
+          <div class="goal-progress goals-summary-progress"><span></span></div>
+        </div>
+        <section class="goals-grid" aria-label="Savings goals">
+          <article class="card goal-detail-card">
+            <div class="goal-detail-top"><span class="goal-icon">✳</span><span class="goal-status">IN PROGRESS</span></div>
+            <h2>Weekend in Kyoto</h2><p>A few days to wander, eat well, and get a little lost.</p>
+            <div class="goal-detail-amount"><strong>$1,240</strong><span>of $2,000</span><b>62%</b></div>
+            <div class="goal-progress"><span></span></div>
+            <div class="goal-footer"><span>About 3 months to go</span><span>Next: $75 on Friday</span></div>
+          </article>
+          <article class="card goal-detail-card">
+            <div class="goal-detail-top"><span class="goal-icon rainy-icon">☂</span><span class="goal-status">IN PROGRESS</span></div>
+            <h2>Rainy day cushion</h2><p>A softer landing for whatever life has planned.</p>
+            <div class="goal-detail-amount"><strong>$650</strong><span>of $2,500</span><b>26%</b></div>
+            <div class="goal-progress"><span class="rainy-progress"></span></div>
+            <div class="goal-footer"><span>Building at your pace</span><span>Next: $50 on Nov 1</span></div>
+          </article>
+          <article class="card goal-detail-card">
+            <div class="goal-detail-top"><span class="goal-icon laptop-icon">⌘</span><span class="goal-status">JUST STARTED</span></div>
+            <h2>A better desk setup</h2><p>Make your corner of the world feel more like yours.</p>
+            <div class="goal-detail-amount"><strong>$225</strong><span>of $800</span><b>28%</b></div>
+            <div class="goal-progress"><span class="desk-progress"></span></div>
+            <div class="goal-footer"><span>Nice start</span><span>Next: $25 on Nov 8</span></div>
+          </article>
+        </section>
+        <footer class="page-footer"><span>Made for real life, not spreadsheets.</span><span>FIELDNOTE FINANCIAL <b>·</b> YOUR SPACE, YOUR PACE</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="transaction-dialog" id="transaction-dialog" aria-labelledby="dialog-title">
+    <form id="transaction-form">
+      <div class="dialog-heading"><div><span class="card-label">KEEP YOUR NOTES UP TO DATE</span><h2 id="dialog-title">Add a transaction</h2></div><button class="dialog-close" type="button" id="dialog-close" aria-label="Close dialog">×</button></div>
+      <label class="form-label">What was it for?<input name="name" required maxlength="45" placeholder="e.g. Lunch with a friend"></label>
+      <div class="form-grid">
+        <label class="form-label">Amount<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label class="form-label">Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+      </div>
+      <label class="form-label">Category<select name="category"><option>Everyday</option><option>Food & drink</option><option>Transport</option><option>Home</option><option>Paycheck</option><option>Other</option></select></label>
+      <button class="primary-button submit-button" type="submit">Save transaction <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog class="transaction-dialog" id="goal-dialog" aria-labelledby="goal-dialog-title">
+    <form id="goal-form">
+      <div class="dialog-heading"><div><span class="card-label">A LITTLE SOMETHING TO AIM FOR</span><h2 id="goal-dialog-title">New savings goal</h2></div><button class="dialog-close" type="button" id="goal-dialog-close" aria-label="Close dialog">×</button></div>
+      <label class="form-label">What are you saving for?<input name="name" required maxlength="45" placeholder="e.g. A weekend away"></label>
+      <label class="form-label">Goal amount<input name="amount" type="number" min="1" step="0.01" required placeholder="0.00"></label>
+      <button class="primary-button submit-button" type="submit">Create savings goal <span>→</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
