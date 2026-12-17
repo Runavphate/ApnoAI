@@ -21,9 +21,9 @@ A clean, responsive personal finance dashboard for tracking spending, budgets, t
 
 ## Technologies
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+- HTML
+- CSS
+- JavaScript
 
 ## Getting Started
 
