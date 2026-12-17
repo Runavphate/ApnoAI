@@ -12,12 +12,36 @@ const goalDialog = document.querySelector('#goal-dialog');
 const goalForm = document.querySelector('#goal-form');
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('#menu-button');
+const themeToggle = document.querySelector('#theme-toggle');
+const themeIcon = themeToggle.querySelector('.theme-icon');
+const themeLabel = themeToggle.querySelector('.theme-label');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const pageNames = {
   overview: 'Overview',
   transactions: 'Transactions',
   budgets: 'Budgets',
   goals: 'Savings goals',
 };
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeIcon.textContent = isDark ? '☀' : '☾';
+  themeLabel.textContent = isDark ? 'Light' : 'Dark';
+  themeColor.setAttribute('content', isDark ? '#171b18' : '#f6f5f0');
+}
+
+const savedTheme = localStorage.getItem('fieldnote-theme');
+const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('fieldnote-theme', nextTheme);
+  applyTheme(nextTheme);
+});
 
 function showCurrentView() {
   const requestedPage = window.location.hash.slice(1);
